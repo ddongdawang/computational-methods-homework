@@ -140,7 +140,7 @@ $C_{FN}$ 相对 $C_{FP}$ 越大，阈值越低，应接受更多误报来换取 
 \]
 对偶解中 $w=\sum_i\alpha_i y_i x_i$，只有 $\alpha_i>0$ 的样本留在求和里，它们是支持向量，落在间隔边界上；去掉其他点不影响解。图~1 中圈出的四点为支持向量，双箭头长 $2/\|w\|=\sqrt{2}$；间隔越宽，边界附近的小扰动越不容易判错。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=9.6cm]{figs/fig1_svm_margin.png}
   \par\vspace{0.2em}
@@ -283,7 +283,7 @@ AdaBoost 给错误率 $\varepsilon_m$ 的弱分类器权重 $\alpha_m=\frac12\ln
 \]
 它等价于在约束 $\sum|w_j|\le t$ 下最小化损失。二维时 L1 约束是菱形，L2 是圆；损失等高线向外扩张时，更容易先碰到菱形顶点，于是某个 $w_j$ 正好为 0；圆的切点往往两个分量都不为 0。图~2 画了这个情形。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{figs/fig2_l1_l2.png}
   \par\vspace{0.2em}
