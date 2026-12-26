@@ -72,13 +72,7 @@
   I_2=\int_{0}^{\pi/6}\sqrt{\,4-\sin^{2}\theta\,}\,d\theta,\qquad n=4.
 \]
 
-\textbf{解}
-
-令
-\begin{gather*}
-  I_1=\int_{1}^{4}\frac{(1-e^{-x})^{1/2}}{x}\,dx,\qquad n=6,\\
-  I_2=\int_{0}^{\pi/6}\sqrt{\,4-\sin^{2}\theta\,}\,d\theta,\qquad n=4.
-\end{gather*}
+\textbf{解}　令 $I_1$、$I_2$ 分别表示题中的两个积分（$n=6$ 与 $n=4$）。
 
 $n$ 为积分区间的等分数（子区间数），$h=(b-a)/n$，$x_i=a+ih$（$i=0,1,\ldots,n$）。梯形公式与 Simpson 公式用复合公式，Newton-Cotes 公式用 $n+1$ 个等距节点的闭型公式，则
 \begin{gather*}
@@ -95,6 +89,8 @@ $n$ 为积分区间的等分数（子区间数），$h=(b-a)/n$，$x_i=a+ih$（$
 $f(x)=\dfrac{\sqrt{1-e^{-x}}}{x}$，$h=\dfrac{4-1}{6}=0.5$，$x_i=1+0.5i$（$i=0,1,\ldots,6$），各节点的函数值见表 1。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 1\quad 节点与函数值（$I_1$，$n=6$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{ccc}
@@ -110,6 +106,7 @@ $f(x)=\dfrac{\sqrt{1-e^{-x}}}{x}$，$h=\dfrac{4-1}{6}=0.5$，$x_i=1+0.5i$（$i=0
     6 & 4.0 & 0.2477000 \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 复合梯形公式：
@@ -140,6 +137,8 @@ Newton-Cotes 公式（$n=6$，7 个节点）：
 \]
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 2\quad 三种求积公式的结果与误差（$I_1$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{lcc}
@@ -152,6 +151,7 @@ Newton-Cotes 公式（$n=6$，7 个节点）：
     高精度参考值 & 1.2713798 & --- \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 \subsection*{（2）$I_2$ 的计算}
@@ -159,6 +159,8 @@ Newton-Cotes 公式（$n=6$，7 个节点）：
 $f(\theta)=\sqrt{4-\sin^{2}\theta}$，$h=\dfrac{\pi/6}{4}=\dfrac{\pi}{24}\approx0.1308997$，$\theta_i=i\pi/24$（$i=0,1,\ldots,4$），函数值见表 3。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 3\quad 节点与函数值（$I_2$，$n=4$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{ccc}
@@ -172,6 +174,7 @@ $f(\theta)=\sqrt{4-\sin^{2}\theta}$，$h=\dfrac{\pi/6}{4}=\dfrac{\pi}{24}\approx
     4 & 0.5235988 & 1.9364917 \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 复合梯形公式：
@@ -199,6 +202,8 @@ Newton-Cotes 公式（$n=4$，5 个节点）：
 \]
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 4\quad 三种求积公式的结果与误差（$I_2$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{lcc}
@@ -211,8 +216,10 @@ Newton-Cotes 公式（$n=4$，5 个节点）：
     高精度参考值 & 1.0357639 & --- \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
+\noindent\begin{minipage}{\linewidth}
 Matlab 计算代码如下：
 
 \begin{lstlisting}
@@ -234,6 +241,7 @@ C4 = [7 32 12 32 7] * (2/45);
 NC4 = h * (C4 * y.');
 fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
 \end{lstlisting}
+\end{minipage}
 
 % =====================================================================
 % 第 2 题
@@ -248,6 +256,8 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
 \textbf{解}　$f(x)=\dfrac{xe^{x}}{(1+x)^{2}}$，$h=\dfrac{1-0}{4}=0.25$，$x_i=0.25i$（$i=0,1,\ldots,4$）。函数值见表 5。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 5\quad 节点与函数值（$n=4$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{ccc}
@@ -261,6 +271,7 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
     4 & 1.00 & 0.6795705 \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 复合梯形公式：
@@ -285,6 +296,8 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
 \]
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 6\quad 复合梯形与复合 Simpson 结果比较（$n=4$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{lcc}
@@ -296,6 +309,7 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
     精确值 $e/2-1$ & 0.3591409 & --- \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 % =====================================================================
@@ -329,6 +343,8 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
 依次计算 $n=1,2,\ldots,5$，并代入精确解 $y(x)=\dfrac{1}{x-1+2e^{-x}}$ 比较，结果见表 7。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 7\quad 前进 Euler 法计算结果与精确解比较}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{cccc}
@@ -343,6 +359,7 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
     5 & 0.5 & 1.429987 & 1.402404 \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 % =====================================================================
@@ -371,6 +388,8 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
 其余各步同理，计算结果与精确解的比较见表 8。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 8\quad 改进 Euler 法计算结果与精确解比较}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{cccc}
@@ -385,9 +404,12 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
     5 & 0.5 & 1.400536 & 1.402404 \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 9\quad 两种 Euler 法在 $x=0.5$ 处的比较}\\[0.4em]
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{lccc}
@@ -399,6 +421,7 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
     精确解 & 1.402404 & --- & --- \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 改进 Euler 法在 $x=0.5$ 处的误差为 $-1.87\times10^{-3}$，比前进 Euler 法的 $+2.76\times10^{-2}$ 小约 15 倍，且各节点的误差都更小。
@@ -414,9 +437,7 @@ fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
   (2)\quad \tan x-\cos x=\frac{1}{2}.
 \]
 
-\textbf{解}
-
-Newton 迭代公式为
+\textbf{解}　Newton 迭代公式为
 \[
   x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)},\qquad k=0,1,2,\ldots
 \]
@@ -439,6 +460,8 @@ $f'(x)=3x^{2}-2x-1$，Newton 迭代公式为
 各步结果见表 10。
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
   {\small\bfseries 表 10\quad Newton 迭代过程（方程 (1)，$x_0=0$）}\\[0.4em]
   \renewcommand{\arraystretch}{1.15}
   \begin{tabular}{cccc}
@@ -461,6 +484,7 @@ $f'(x)=3x^{2}-2x-1$，Newton 迭代公式为
     13 & 1.839287 & $3.99\times10^{-8}$ & $7.29\times10^{-9}$ \\
     \bottomrule
   \end{tabular}
+\end{minipage}
 \end{center}
 
 由 $x_{13}$ 再迭代一次得
