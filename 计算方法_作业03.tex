@@ -1,0 +1,475 @@
+% !TeX program = xelatex
+% =====================================================================
+% 计算方法 作业03 —— LaTeX 排版
+%   （对应 Word 版《计算方法_作业03.docx》，内容一致）
+%   编译：XeLaTeX（中文需 ctex 宏包）：
+%         latexmk -xelatex -interaction=nonstopmode 计算方法_作业03.tex
+%
+%   5 道题：数值积分（梯形、Simpson、Newton-Cotes）、复合求积、
+%           前进 Euler、改进 Euler、Newton 迭代
+% =====================================================================
+\documentclass[a4paper,11pt]{ctexart}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% ---------- MATLAB 代码样式（与作业01、02一致） ----------
+\definecolor{codegreen}{rgb}{0.1,0.55,0.1}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0.0,0.0,0.75}
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\lstset{
+  language=Matlab,
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{codeblue},
+  stringstyle=\color{red!70!black},
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  stepnumber=1,
+  numbersep=5pt,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{black!25},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  extendedchars=true,
+}
+
+\setlength{\parindent}{0pt}   % 中文习惯：段落不缩进
+\setlength{\parskip}{0.5em}   % 段间距
+
+\begin{document}
+
+% =====================================================================
+% 标题
+% =====================================================================
+\begin{center}
+  {\zihao{4}\bfseries 深圳大学\quad 医学部\quad 生物医学工程学院}\\[0.5em]
+  {\zihao{4}\bfseries 2026--2027学年\quad 第一学期}\\[0.5em]
+  {\zihao{3}\bfseries 计算方法\quad 作业03}
+\end{center}
+\vspace{-0.3em}
+\noindent\rule{\textwidth}{0.8pt}
+\vspace{0.3em}
+
+% =====================================================================
+% 第 1 题
+% =====================================================================
+\section*{1.\ 数值积分：梯形、Simpson 与 Newton-Cotes 公式（20分）}
+
+\textbf{题目}　分别用梯形公式，Simpson 公式及给定 $n$ 对应的 Newton-Cotes 公式计算下列积分。可使用 MATLAB 计算，若如此，则附上 MATLAB 代码。
+
+\[
+  I_1=\int_{1}^{4}\frac{(1-e^{-x})^{1/2}}{x}\,dx,\qquad n=6,
+\]
+\[
+  I_2=\int_{0}^{\pi/6}\sqrt{\,4-\sin^{2}\theta\,}\,d\theta,\qquad n=4.
+\]
+
+\textbf{解}
+
+令
+\begin{gather*}
+  I_1=\int_{1}^{4}\frac{(1-e^{-x})^{1/2}}{x}\,dx,\qquad n=6,\\
+  I_2=\int_{0}^{\pi/6}\sqrt{\,4-\sin^{2}\theta\,}\,d\theta,\qquad n=4.
+\end{gather*}
+
+$n$ 为积分区间的等分数（子区间数），$h=(b-a)/n$，$x_i=a+ih$（$i=0,1,\ldots,n$）。梯形公式与 Simpson 公式用复合公式，Newton-Cotes 公式用 $n+1$ 个等距节点的闭型公式，则
+\begin{gather*}
+  T_n=\frac{h}{2}\left[f_0+f_n+2\sum_{i=1}^{n-1}f_i\right],\\
+  S_n=\frac{h}{3}\left[f_0+f_n+4(f_1+f_3+\cdots+f_{n-1})
+        +2(f_2+f_4+\cdots+f_{n-2})\right],\\
+  I_{NC}=h\sum_{i=0}^{n}C_i^{(n)}f_i,\\
+  C^{(4)}=(7,32,12,32,7)\times\frac{2}{45},\qquad
+  C^{(6)}=(41,216,27,272,27,216,41)\times\frac{1}{140}.
+\end{gather*}
+
+\subsection*{（1）$I_1$ 的计算}
+
+$f(x)=\dfrac{\sqrt{1-e^{-x}}}{x}$，$h=\dfrac{4-1}{6}=0.5$，$x_i=1+0.5i$（$i=0,1,\ldots,6$），各节点的函数值见表 1。
+
+\begin{center}
+  {\small\bfseries 表 1\quad 节点与函数值（$I_1$，$n=6$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{ccc}
+    \toprule
+    $i$ & $x_i$ & $f(x_i)$ \\
+    \midrule
+    0 & 1.0 & 0.7950601 \\
+    1 & 1.5 & 0.5876015 \\
+    2 & 2.0 & 0.4649367 \\
+    3 & 2.5 & 0.3832315 \\
+    4 & 3.0 & 0.3249296 \\
+    5 & 3.5 & 0.2813673 \\
+    6 & 4.0 & 0.2477000 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+复合梯形公式：
+\[
+  T_6=\frac{h}{2}\left[f_0+f_6+2(f_1+f_2+f_3+f_4+f_5)\right],
+\]
+\[
+  T_6=\frac{0.5}{2}\left[1.0427601+2\times2.0420666\right]
+      =0.25\times5.1268933=1.2817233.
+\]
+
+复合 Simpson 公式：
+\[
+  S_6=\frac{h}{3}\left[f_0+f_6+4(f_1+f_3+f_5)+2(f_2+f_4)\right],
+\]
+\[
+  S_6=\frac{0.5}{3}\left[1.0427601+4\times1.2522003+2\times0.7898663\right]=1.2718823.
+\]
+
+Newton-Cotes 公式（$n=6$，7 个节点）：
+\[
+  I_{NC}=h\sum_{i=0}^{6}C_i^{(6)}f_i
+  =\frac{0.5}{140}\left[41(f_0+f_6)+216(f_1+f_5)+27(f_2+f_4)+272f_3\right],
+\]
+\[
+  I_{NC}=\frac{0.5}{140}\left[41\times1.0427601+216\times0.8689688
+  +27\times0.7898663+272\times0.3832315\right]=1.2714849.
+\]
+
+\begin{center}
+  {\small\bfseries 表 2\quad 三种求积公式的结果与误差（$I_1$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 近似值 & 误差（近似值 $-$ 参考值） \\
+    \midrule
+    复合梯形 $T_6$ & 1.2817233 & $+1.03\times10^{-2}$ \\
+    复合 Simpson $S_6$ & 1.2718823 & $+5.03\times10^{-4}$ \\
+    Newton-Cotes（$n=6$） & 1.2714849 & $+1.05\times10^{-4}$ \\
+    高精度参考值 & 1.2713798 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\subsection*{（2）$I_2$ 的计算}
+
+$f(\theta)=\sqrt{4-\sin^{2}\theta}$，$h=\dfrac{\pi/6}{4}=\dfrac{\pi}{24}\approx0.1308997$，$\theta_i=i\pi/24$（$i=0,1,\ldots,4$），函数值见表 3。
+
+\begin{center}
+  {\small\bfseries 表 3\quad 节点与函数值（$I_2$，$n=4$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{ccc}
+    \toprule
+    $i$ & $\theta_i$ & $f(\theta_i)$ \\
+    \midrule
+    0 & 0 & 2.0000000 \\
+    1 & 0.1308997 & 1.9957362 \\
+    2 & 0.2617994 & 1.9831825 \\
+    3 & 0.3926991 & 1.9630470 \\
+    4 & 0.5235988 & 1.9364917 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+复合梯形公式：
+\[
+  T_4=\frac{h}{2}\left[f_0+f_4+2(f_1+f_2+f_3)\right],
+\]
+\[
+  T_4=\frac{0.1308997}{2}\left[3.9364917+2\times5.9419657\right]=1.0354443.
+\]
+
+复合 Simpson 公式：
+\[
+  S_4=\frac{h}{3}\left[f_0+f_4+4(f_1+f_3)+2f_2\right],
+\]
+\[
+  S_4=\frac{0.1308997}{3}\left[3.9364917+4\times3.9587831+2\times1.9831825\right]=1.0357652.
+\]
+
+Newton-Cotes 公式（$n=4$，5 个节点）：
+\[
+  I_{NC}=\frac{2h}{45}\left[7(f_0+f_4)+32(f_1+f_3)+12f_2\right],
+\]
+\[
+  I_{NC}=\frac{2\times0.1308997}{45}\times178.034691=1.0357639.
+\]
+
+\begin{center}
+  {\small\bfseries 表 4\quad 三种求积公式的结果与误差（$I_2$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 近似值 & 误差（近似值 $-$ 参考值） \\
+    \midrule
+    复合梯形 $T_4$ & 1.0354443 & $-3.20\times10^{-4}$ \\
+    复合 Simpson $S_4$ & 1.0357652 & $+1.30\times10^{-6}$ \\
+    Newton-Cotes（$n=4$） & 1.0357639 & $-1.64\times10^{-8}$ \\
+    高精度参考值 & 1.0357639 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+Matlab 计算代码如下：
+
+\begin{lstlisting}
+f = @(x) sqrt(1 - exp(-x)) ./ x;
+a = 1; b = 4; n = 6; h = (b - a) / n;
+x = a + (0:n) * h;  y = f(x);
+T6 = h/2 * (y(1) + y(end) + 2*sum(y(2:end-1)));
+S6 = h/3 * (y(1) + y(end) + 4*sum(y(2:2:end-1)) + 2*sum(y(3:2:end-2)));
+C6 = [41 216 27 272 27 216 41] / 140;
+NC6 = h * (C6 * y.');
+fprintf('1(1): T6 = %.7f   S6 = %.7f   NC6 = %.7f\n', T6, S6, NC6);
+
+f = @(t) sqrt(4 - sin(t).^2);
+a = 0; b = pi/6; n = 4; h = (b - a) / n;
+t = a + (0:n) * h;  y = f(t);
+T4 = h/2 * (y(1) + y(end) + 2*sum(y(2:end-1)));
+S4 = h/3 * (y(1) + y(end) + 4*sum(y(2:2:end-1)) + 2*sum(y(3:2:end-2)));
+C4 = [7 32 12 32 7] * (2/45);
+NC4 = h * (C4 * y.');
+fprintf('1(2): T4 = %.7f   S4 = %.7f   NC4 = %.7f\n', T4, S4, NC4);
+\end{lstlisting}
+
+% =====================================================================
+% 第 2 题
+% =====================================================================
+\section*{2.\ 复合梯形公式和复合 Simpson 公式（20分）}
+
+\textbf{题目}　用复合梯形公式和复合 Simpson 公式计算积分。
+\[
+  I=\int_{0}^{1}\frac{xe^{x}}{(1+x)^{2}}\,dx,\qquad n=4.
+\]
+
+\textbf{解}　$f(x)=\dfrac{xe^{x}}{(1+x)^{2}}$，$h=\dfrac{1-0}{4}=0.25$，$x_i=0.25i$（$i=0,1,\ldots,4$）。函数值见表 5。
+
+\begin{center}
+  {\small\bfseries 表 5\quad 节点与函数值（$n=4$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{ccc}
+    \toprule
+    $i$ & $x_i$ & $f(x_i)$ \\
+    \midrule
+    0 & 0 & 0 \\
+    1 & 0.25 & 0.2054441 \\
+    2 & 0.50 & 0.3663825 \\
+    3 & 0.75 & 0.5184490 \\
+    4 & 1.00 & 0.6795705 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+复合梯形公式：
+\[
+  T_4=\frac{h}{2}\left[f_0+f_4+2(f_1+f_2+f_3)\right],
+\]
+\[
+  T_4=\frac{0.25}{2}\left[0.6795705+2\times1.0902756\right]=0.3575152.
+\]
+
+复合 Simpson 公式：
+\[
+  S_4=\frac{h}{3}\left[f_0+f_4+4(f_1+f_3)+2f_2\right],
+\]
+\[
+  S_4=\frac{0.25}{3}\left[0.6795705+4\times0.7238931+2\times0.3663825\right]=0.3589923.
+\]
+
+精确值：因为 $\dfrac{d}{dx}\left(\dfrac{e^{x}}{1+x}\right)=\dfrac{xe^{x}}{(1+x)^{2}}$，所以
+\[
+  I=\left[\frac{e^{x}}{1+x}\right]_{0}^{1}=\frac{e}{2}-1=1.3591409-1=0.3591409.
+\]
+
+\begin{center}
+  {\small\bfseries 表 6\quad 复合梯形与复合 Simpson 结果比较（$n=4$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 近似值 & 误差（近似值 $-$ 精确值） \\
+    \midrule
+    复合梯形 $T_4$ & 0.3575152 & $-1.626\times10^{-3}$ \\
+    复合 Simpson $S_4$ & 0.3589923 & $-1.486\times10^{-4}$ \\
+    精确值 $e/2-1$ & 0.3591409 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+% =====================================================================
+% 第 3 题
+% =====================================================================
+\section*{3.\ 前进 Euler 法（20分）}
+
+\textbf{题目}　用前进 Euler 法求解
+\[
+  y'=y-xy^{2},\qquad 0\le x\le1,\qquad y(0)=1,
+\]
+取步长 $h=0.1$ 计算到 $x=0.5$，并与精确解 $y=\dfrac{1}{x-1+2e^{-x}}$ 进行比较。
+
+\textbf{解}
+
+前进 Euler 公式（记 $f(x,y)=y-xy^{2}$）：
+\[
+  y_{n+1}=y_n+h\,f(x_n,y_n)=y_n+0.1\left(y_n-x_ny_n^{2}\right),
+  \qquad y_0=1,\quad x_n=0.1n.
+\]
+
+例如前两步：
+\[
+  y_1=1+0.1\times(1-0)=1.1,
+\]
+\[
+  y_2=1.1+0.1\times\left(1.1-0.1\times1.1^{2}\right)
+      =1.1+0.1\times0.979=1.1979.
+\]
+
+依次计算 $n=1,2,\ldots,5$，并代入精确解 $y(x)=\dfrac{1}{x-1+2e^{-x}}$ 比较，结果见表 7。
+
+\begin{center}
+  {\small\bfseries 表 7\quad 前进 Euler 法计算结果与精确解比较}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{cccc}
+    \toprule
+    $n$ & $x_n$ & 前进 Euler $y_n$ & 精确解 $y(x_n)$ \\
+    \midrule
+    0 & 0.0 & 1.000000 & 1.000000 \\
+    1 & 0.1 & 1.100000 & 1.099294 \\
+    2 & 0.2 & 1.197900 & 1.194085 \\
+    3 & 0.3 & 1.288991 & 1.279367 \\
+    4 & 0.4 & 1.368045 & 1.350183 \\
+    5 & 0.5 & 1.429987 & 1.402404 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+% =====================================================================
+% 第 4 题
+% =====================================================================
+\section*{4.\ 改进 Euler 法（20分）}
+
+\textbf{题目}　用改进 Euler 法求解上题。
+
+\textbf{解}
+
+改进 Euler 法（预测—校正）公式为
+\[
+  y_{n+1}^{(p)}=y_n+h\,f(x_n,y_n),\qquad
+  y_{n+1}=y_n+\frac{h}{2}\left[f(x_n,y_n)+f(x_{n+1},y_{n+1}^{(p)})\right].
+\]
+其中 $y_{n+1}^{(p)}$ 为预测值。以第 1 步（$x_0=0$，$y_0=1$）为例：
+\[
+  y_1^{(p)}=1+0.1\times1=1.1,\qquad
+  f(0.1,1.1)=1.1-0.1\times1.1^{2}=0.979,
+\]
+\[
+  y_1=1+\frac{0.1}{2}\times(1+0.979)=1+0.05\times1.979=1.09895.
+\]
+
+其余各步同理，计算结果与精确解的比较见表 8。
+
+\begin{center}
+  {\small\bfseries 表 8\quad 改进 Euler 法计算结果与精确解比较}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{cccc}
+    \toprule
+    $n$ & $x_n$ & 改进 Euler $y_n$ & 精确解 $y(x_n)$ \\
+    \midrule
+    0 & 0.0 & 1.000000 & 1.000000 \\
+    1 & 0.1 & 1.098950 & 1.099294 \\
+    2 & 0.2 & 1.193375 & 1.194085 \\
+    3 & 0.3 & 1.278275 & 1.279367 \\
+    4 & 0.4 & 1.348700 & 1.350183 \\
+    5 & 0.5 & 1.400536 & 1.402404 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{center}
+  {\small\bfseries 表 9\quad 两种 Euler 法在 $x=0.5$ 处的比较}\\[0.4em]
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{lccc}
+    \toprule
+    方法 & 近似值 $y(0.5)$ & 误差 & 相对误差 \\
+    \midrule
+    前进 Euler & 1.429987 & $+2.76\times10^{-2}$ & 1.97\% \\
+    改进 Euler & 1.400536 & $-1.87\times10^{-3}$ & 0.133\% \\
+    精确解 & 1.402404 & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+改进 Euler 法在 $x=0.5$ 处的误差为 $-1.87\times10^{-3}$，比前进 Euler 法的 $+2.76\times10^{-2}$ 小约 15 倍，且各节点的误差都更小。
+
+% =====================================================================
+% 第 5 题
+% =====================================================================
+\section*{5.\ Newton 迭代法（20分）}
+
+\textbf{题目}　用 Newton 迭代法求下面方程的根，要求 $|x^{(k)}-x^{(k-1)}|<10^{-5}$，$x_0=0$。
+\[
+  (1)\quad x^{3}-x^{2}-x-1=0;\qquad
+  (2)\quad \tan x-\cos x=\frac{1}{2}.
+\]
+
+\textbf{解}
+
+Newton 迭代公式为
+\[
+  x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)},\qquad k=0,1,2,\ldots
+\]
+取初值 $x_0=0$，以 $|x_{k+1}-x_k|<10^{-5}$ 作为停止准则。
+
+\subsection*{（1）$f(x)=x^{3}-x^{2}-x-1$}
+
+$f'(x)=3x^{2}-2x-1$，Newton 迭代公式为
+\[
+  x_{k+1}=x_k-\frac{x_k^{3}-x_k^{2}-x_k-1}{3x_k^{2}-2x_k-1}.
+\]
+
+前三步：
+\[
+  x_1=0-\frac{-1}{-1}=-1,\qquad
+  x_2=-1-\frac{-2}{4}=-0.5,\qquad
+  x_3=-0.5-\frac{-0.875}{0.75}=0.666667.
+\]
+
+各步结果见表 10。
+
+\begin{center}
+  {\small\bfseries 表 10\quad Newton 迭代过程（方程 (1)，$x_0=0$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{cccc}
+    \toprule
+    $k$ & $x_k$ & $f(x_k)$ & $|x_{k+1}-x_k|$ \\
+    \midrule
+    0 & 0 & $-1.000000$ & 1.000000 \\
+    1 & $-1.000000$ & $-2.000000$ & 0.500000 \\
+    2 & $-0.500000$ & $-0.875000$ & 1.166667 \\
+    3 & 0.666667 & $-1.814815$ & 1.814815 \\
+    4 & $-1.148148$ & $-2.683636$ & 0.511069 \\
+    5 & $-0.637080$ & $-1.027363$ & 0.688687 \\
+    6 & 0.051607 & $-1.054133$ & 0.962481 \\
+    7 & $-0.910874$ & $-1.674562$ & 0.505784 \\
+    8 & $-0.405090$ & $-0.825482$ & 2.729108 \\
+    9 & 2.324018 & 3.827083 & 0.362580 \\
+    10 & 1.961438 & 0.737445 & 0.111416 \\
+    11 & 1.850022 & 0.059248 & 0.010641 \\
+    12 & 1.839381 & 0.000514 & $9.396\times10^{-5}$ \\
+    13 & 1.839287 & $3.99\times10^{-8}$ & $7.29\times10^{-9}$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+由 $x_{13}$ 再迭代一次得
+\[
+  x_{14}=1.8392867552,\qquad |x_{14}-x_{13}|=7.29\times10^{-9}<10^{-5}.
+\]
+满足精度要求，停止迭代。故方程 $x^{3}-x^{2}-x-1=0$ 的根为
+\[
+  x^{*}\approx1.839286755.
+\]
+
+\end{document}
