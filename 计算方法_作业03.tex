@@ -496,4 +496,45 @@ $f'(x)=3x^{2}-2x-1$，Newton 迭代公式为
   x^{*}\approx1.839286755.
 \]
 
+\subsection*{（2）$f(x)=\tan x-\cos x-\dfrac{1}{2}$}
+
+$f'(x)=\sec^{2}x+\sin x=\dfrac{1}{\cos^{2}x}+\sin x$，Newton 迭代公式为
+\[
+  x_{k+1}=x_k-\frac{\tan x_k-\cos x_k-0.5}{\sec^{2}x_k+\sin x_k}.
+\]
+
+第一步：$x_1=0-\dfrac{-1.5}{1}=1.5$。各步结果见表 11。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+  {\small\bfseries 表 11\quad Newton 迭代过程（方程 (2)，$x_0=0$）}\\[0.4em]
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{cccc}
+    \toprule
+    $k$ & $x_k$ & $f(x_k)$ & $|x_{k+1}-x_k|$ \\
+    \midrule
+    0 & 0 & $-1.500000$ & 1.500000 \\
+    1 & 1.500000 & 13.530683 & 0.067368 \\
+    2 & 1.432632 & 6.553923 & 0.122024 \\
+    3 & 1.310608 & 2.998991 & 0.186553 \\
+    4 & 1.124055 & 1.155470 & 0.184594 \\
+    5 & 0.939461 & 0.277462 & 0.075442 \\
+    6 & 0.864018 & 0.021654 & 0.006914 \\
+    7 & 0.857104 & 0.000147 & $4.758\times10^{-5}$ \\
+    8 & 0.857057 & $6.84\times10^{-9}$ & $2.21\times10^{-9}$ \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
+\end{center}
+
+由 $x_{8}$ 再迭代一次得
+\[
+  x_9=0.8570567765,\qquad |x_9-x_8|=2.21\times10^{-9}<10^{-5}.
+\]
+满足精度要求，停止迭代。故方程 $\tan x-\cos x=\dfrac{1}{2}$ 在 $(0,\pi/2)$ 内的根为
+\[
+  x^{*}\approx0.8570567765.
+\]
+
 \end{document}
